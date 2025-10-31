@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotebookLM RAG Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <header class="header">
+            <h1>📚 NotebookLM RAG Chat</h1>
+            <div class="header-stats">
+                <span id="doc-count">ドキュメント: 0</span>
+            </div>
+        </header>
+
+        <!-- メインコンテンツ -->
+        <div class="main-content">
+            <!-- サイドバー（設定） -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>🔧 設定</h3>
+
+                    <!-- モード切替 -->
+                    <div class="setting-group">
+                        <label>モード</label>
+                        <div class="mode-toggle">
+                            <button id="closed-mode-btn" class="mode-btn active">
+                                🔒 クローズド
+                            </button>
+                            <button id="open-mode-btn" class="mode-btn">
+                                🌐 オープン
+                            </button>
+                        </div>
+                        <small class="mode-description">
+                            クローズド: RAGのみ<br>
+                            オープン: RAG + Web検索
+                        </small>
+                    </div>
+
+                    <!-- LLMプロバイダー選択 -->
+                    <div class="setting-group">
+                        <label for="llm-provider">LLMプロバイダー</label>
+                        <select id="llm-provider">
+                            <option value="openai">OpenAI</option>
+                            <option value="anthropic">Anthropic (Claude)</option>
+                            <option value="ollama">Ollama (ローカル)</option>
+                        </select>
+                    </div>
+
+                    <!-- モデル選択 -->
+                    <div class="setting-group">
+                        <label for="llm-model">モデル</label>
+                        <select id="llm-model">
+                            <option value="">デフォルト</option>
+                        </select>
+                    </div>
+
+                    <!-- Temperature -->
+                    <div class="setting-group">
+                        <label for="temperature">Temperature: <span id="temp-value">0.7</span></label>
+                        <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.7">
+                    </div>
+
+                    <!-- システムプロンプト -->
+                    <div class="setting-group">
+                        <label for="system-prompt">システムプロンプト</label>
+                        <textarea id="system-prompt" rows="4" placeholder="システムプロンプトを入力..."></textarea>
+                    </div>
+
+                    <button id="save-config-btn" class="btn btn-primary">設定を保存</button>
+                </div>
+
+                <!-- ナレッジ管理 -->
+                <div class="sidebar-section">
+                    <h3>📁 ナレッジ管理</h3>
+
+                    <!-- ファイルアップロード -->
+                    <div class="setting-group">
+                        <label>ファイルをアップロード</label>
+                        <input type="file" id="file-input" multiple accept=".txt,.pdf,.docx,.md,.html,.json">
+                        <button id="upload-btn" class="btn btn-secondary">アップロード</button>
+                    </div>
+
+                    <!-- テキスト追加 -->
+                    <div class="setting-group">
+                        <label>テキストを追加</label>
+                        <input type="text" id="knowledge-title" placeholder="タイトル">
+                        <textarea id="knowledge-text" rows="4" placeholder="テキストを入力..."></textarea>
+                        <button id="add-text-btn" class="btn btn-secondary">追加</button>
+                    </div>
+
+                    <!-- ナレッジベースクリア -->
+                    <button id="clear-knowledge-btn" class="btn btn-danger">ナレッジをクリア</button>
+                </div>
+            </aside>
+
+            <!-- チャットエリア -->
+            <main class="chat-area">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="welcome-message">
+                        <h2>👋 Welcome to NotebookLM RAG Chat</h2>
+                        <p>まずは左サイドバーからドキュメントをアップロードしてください。</p>
+                        <ul>
+                            <li>📄 対応形式: TXT, PDF, DOCX, MD, HTML, JSON</li>
+                            <li>🔒 クローズドモード: アップロードしたドキュメントのみを参照</li>
+                            <li>🌐 オープンモード: ドキュメント + Web検索を併用</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <textarea id="user-input" placeholder="質問を入力してください..." rows="3"></textarea>
+                    <button id="send-btn" class="btn btn-primary">送信</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
